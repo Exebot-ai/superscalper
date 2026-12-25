@@ -1,42 +1,26 @@
 <div align="center">
 
-<img src="banner.svg" width="100%" alt="EXEBOT Superscalper AV">
+<img src="banner.svg" width="100%" alt="">
 
-<br><br>
+# SUPERSCALPER
 
-<a href="https://exebot-ai.github.io/superscalper/"><img src="https://img.shields.io/badge/▶_LAUNCH_APP-ff444f?style=for-the-badge" alt="Launch App"></a>
+<br>
 
-`REAL ACCOUNT` · `M5 ENTRY` · `3 LEVELS` · `AUTO WITHDRAWAL`
+<a href="https://exebot-ai.github.io/superscalper/auto.html"><img src="https://img.shields.io/badge/AUTOTRADE_·_AV-e0c484?style=for-the-badge" alt="Autotrade AV"></a><br>
+<sub>The bot enters from signals</sub>
+
+<a href="https://exebot-ai.github.io/superscalper/manual.html"><img src="https://img.shields.io/badge/MANUAL_·_V1+-e0c484?style=for-the-badge" alt="Manual V1+"></a><br>
+<sub>You tap every entry</sub>
+
+### Get started
+
+**1.** Create token<br>
+**2.** Choose version<br>
+**3.** Paste and start
+
+<sub>Deriv API token with <b>Trade</b> and <b>Payments</b> enabled</sub>
 
 </div>
 
----
-
-## ⚡ Quick start
-
-| Step | Action |
-|:---:|---|
-| **1** | Create a Deriv API token with **Trade** and **Payments** enabled |
-| **2** | Open the app and tap **ON** |
-| **3** | Paste your token and tap **Start** |
-| **4** | Keep the page open and the screen on |
-
-## 🎯 How it works
-
-| Setting | Value |
-|---|---|
-| **Signal** | At least 4 of 7 timeframes agree, including M5 |
-| **Contract** | One Touch, 30 minutes, 75–90% payout |
-| **Levels** | $5 → $10 → $20 |
-| **Target** | 2.5× level capital |
-| **Minimum balance** | $10 |
-| **Stop** | 2 failed attempts, or Level 3 completed |
-
-## 🔒 Fees and security
-
-- Trades include a **3% app markup**, which lowers the payout you receive.
-- Your token is stored only in your browser. Never share it or upload it to GitHub.
-- To revoke access, delete the token in your Deriv account.
-
 > [!WARNING]
-> Trading options is high risk. A single loss can fail a level, and you can lose your money. Past results do not guarantee future profits. Only trade what you can afford to lose.
+> Both versions trade a **real account**. You can lose your money. Trades include a **3% app markup**. Never share your API token.
