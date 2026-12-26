@@ -1375,6 +1375,8 @@ $('obNo').onclick=()=>{$('ob').close();guide()};$('ob').addEventListener('close'
 $('obGo').onclick=()=>{const v=$('obTk').value.trim();if(!v){$('obTk').placeholder='Token required';return $('obTk').focus()}
  $('tk').value=v;$('tk').dispatchEvent(new Event('change'));$('ob').close();$('connBtn').onclick()};
 function disconnect(){clearTimeout(S.rt);const w=S.ws;S.ws=null;S.token='';S.auth=false;S.conn=false;S.manual=true;H1=[];D1=[];H4=[];MT={M5:[],M15:[],M30:[]};M1=[];if(w){w.onclose=null;w.onmessage=null;try{w.close()}catch(e){}}log('OFF','DISCONNECTED · PROGRESS SAVED')}
+document.addEventListener('click',()=>setTimeout(guide,450));addEventListener('resize',()=>setTimeout(guide,450));
+addEventListener('load',()=>setTimeout(guide,300));setTimeout(guide,400);
 $('connBtn').onclick=()=>{hapTick();
  if(S.on){S.on=false;S.end='';S.need10=false;save();log('OFF','AUTOTRADE OFF');if(!open()&&!S.pend&&!(S.wdp>0)&&!S.done)disconnect()}
  else{if(!$('tk').value.trim()||!$('app').value.trim()){return askToken()}
@@ -1531,7 +1533,6 @@ setInterval(()=>{const c=b.dataset.m==='chaos';
 #root.ls .row.head{grid-template-columns:auto auto minmax(0,1fr) auto!important;gap:0 8px}
 #root.ls>.head #orBtn{grid-column:1}#root.ls>.head #homeBtn{grid-column:2;grid-row:1}#root.ls>.head .brand{grid-column:3}#root.ls>.head .ctl{grid-column:4}
 @media (max-width:700px){#root.ls #chw #cr .cch{grid-template-columns:repeat(7,22px);gap:2px}#root.ls #chw .chh{gap:5px;padding-left:8px}#root.ls #chw #cr{gap:4px}#root.ls #chw .cv{padding:3px 4px}}
-#guide b{font-size:9.5px!important;padding:5px 9px!important}
 #toast{font-variant-numeric:tabular-nums}
 </style>
 <style>
@@ -1540,5 +1541,12 @@ setInterval(()=>{const c=b.dataset.m==='chaos';
 @keyframes ldot{50%{opacity:.3}}
 @media (prefers-reduced-motion:reduce){#lvl .ld{animation:none}}
 #root:not(.ls) .board>.ib{height:20px}
+</style>
+<style>
+/* locked: only the unlock button and the centred brand */
+#root.locked .head .ctl>*:not(#ulBtn){display:none!important}
+#root.locked:not(.ls) .row.head{grid-template-columns:46px minmax(0,1fr) 46px!important;column-gap:8px}
+#root.ls.locked .row.head{grid-template-columns:34px minmax(0,1fr) 34px!important}
+#root.ls.locked>.head .brand{grid-column:2;grid-row:1}#root.ls.locked>.head .ctl{grid-column:3;grid-row:1}
 </style>
 </body></html>
