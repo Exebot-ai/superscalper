@@ -859,6 +859,11 @@ dialog input:focus,dialog select:focus{outline:2px solid #10151b}
 </div>
 <div class="lockov" id="lockOv"></div>
 <div id="toast" role="status"></div>
+<dialog id="ob" aria-labelledby="obT"><h2 id="obT">Enter your API token</h2>
+<p>Make sure <strong>Trade</strong> and <strong>Payments</strong> are checked. Payments is required for auto withdrawal.</p>
+<input id="obTk" type="password" autocomplete="off" placeholder="API token" aria-label="API token">
+<small>Account: <b id="obAc">REAL · real money, losses are possible</b>. Stored on this device only. Trades include a 3% app markup.</small>
+<div><button type="button" id="obNo">Cancel</button><button type="button" id="obGo">Start</button></div></dialog>
 <dialog id="dlg"><form method="dialog" onsubmit="return false">
 <label>PAT DERIV · SCOPE TRADE</label><input id="tk" type="password" autocomplete="off">
 <small>Trades include a 3% app markup.</small><input id="app" type="hidden" value="34zGwTfHUkq26TsCH2nvc">
@@ -1388,11 +1393,15 @@ function getOut(l){
    if(/not found|already|expired|closed|sold/i.test(m)){toast('ENTRY ALREADY CLOSED · SYNCING');syncLeg(l,true,true)}else toast('GET OUT FAILED · '+m.slice(0,64))}})}
 $('stopBtn').onclick=()=>{const l=S.legs[0];if(l.st!=='ACTIVE')return toast('FLAT');
  if(Date.now()-stopAt<1500){stopAt=0;hapTick();getOut(l)}else{stopAt=Date.now();hapTick();setTimeout(ui,1550)}ui()};
-function guide(){const g=$('guide'),r=$('connBtn').getBoundingClientRect(),show=!S.auth&&!S.token&&!uiLocked&&!$('dlg').open&&r.width>0;g.hidden=!show;if(!show)return;
+function guide(){const g=$('guide'),r=$('connBtn').getBoundingClientRect(),show=!S.auth&&!S.token&&!uiLocked&&!$('ob').open&&!$('dlg').open&&r.width>0;g.hidden=!show;if(!show)return;
  g.style.top=(r.bottom+scrollY+6)+'px';g.style.left=Math.max(60,Math.min(innerWidth-60,r.left+r.width/2))+'px'}
 $('dlg').addEventListener('close',()=>guide());addEventListener('resize',()=>requestAnimationFrame(guide));addEventListener('load',()=>setTimeout(guide,300));
 document.addEventListener('click',()=>setTimeout(guide,450));addEventListener('resize',()=>setTimeout(guide,450));
-$('connBtn').onclick=()=>{if(S.auth||S.token){clearTimeout(S.rt);const w=S.ws;S.token='';S.auth=false;S.conn=false;S.manual=true;H1=[];D1=[];H4=[];MT={M5:[],M15:[],M30:[]};try{w&&w.close()}catch(e){}log('OFF','DISCONNECTED · PROGRESS SAVED')}else connect();ui()};
+function askToken(){$('obTk').value='';$('ob').showModal();guide()}
+$('obNo').onclick=()=>$('ob').close();$('ob').addEventListener('close',()=>guide());
+$('obGo').onclick=()=>{const v=$('obTk').value.trim();if(!v){$('obTk').placeholder='Token required';return $('obTk').focus()}
+ $('tk').value=v;$('tk').dispatchEvent(new Event('change'));$('ob').close();$('connBtn').onclick()};
+$('connBtn').onclick=()=>{if(!S.auth&&!S.token&&!$('tk').value.trim())return askToken();if(S.auth||S.token){clearTimeout(S.rt);const w=S.ws;S.token='';S.auth=false;S.conn=false;S.manual=true;H1=[];D1=[];H4=[];MT={M5:[],M15:[],M30:[]};try{w&&w.close()}catch(e){}log('OFF','DISCONNECTED · PROGRESS SAVED')}else connect();ui()};
 function setAcct(v){if(open()){$('acc').value=S.virt?'demo':'real';return toast('CONTRACT STILL ACTIVE')}
  $('acc').value=v;try{localStorage.setItem('exebot_ss_acct',v)}catch(e){}S.acct=null;S.virt=v==='demo';load();fxReset();log('ACC','Account → '+(S.virt?'DEMO':'REAL'));if(S.token||S.auth)connect();ui()}
 $('acc').onchange=()=>setAcct($('acc').value);
@@ -1579,5 +1588,17 @@ setInterval(()=>{const c=b.dataset.m==='chaos';
 #guide b{background:#ffc53d;color:#14161c;border-radius:99px;padding:7px 14px;font-size:12px;letter-spacing:.12em;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 @keyframes gd{50%{margin-top:7px}}
 @media(prefers-reduced-motion:reduce){#guide{animation:none}}
+</style>
+<style>
+#ob,#ob *{text-transform:none;letter-spacing:normal}
+#ob{width:min(340px,calc(100vw - 32px));border:0;border-radius:20px;padding:22px;background:#fff;color:#14161c;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+#ob::backdrop{background:rgba(8,10,14,.65)}
+#ob h2{margin:0 0 8px;font-size:18px}
+#ob p{margin:0 0 14px;font-size:13px;line-height:1.5}
+#ob input{width:100%;box-sizing:border-box;padding:13px;border-radius:12px;border:1px solid #c9ced8;background:#fff;color:#14161c;font-size:15px}
+#ob small{display:block;margin:10px 0 16px;font-size:11px;line-height:1.5;color:#5b6270}
+#ob div{display:flex;gap:10px}
+#ob button{flex:1;padding:13px;border-radius:12px;border:1px solid #c9ced8;background:#fff;color:#14161c;font-weight:700}
+#ob #obGo{background:#14161c;border-color:#14161c;color:#fff}
 </style>
 </body></html>
