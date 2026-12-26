@@ -6,19 +6,22 @@
 
 <br>
 
-<a href="https://exebot-ai.github.io/superscalper/auto.html"><img src="https://img.shields.io/badge/AUTOTRADE_·_AV-e0c484?style=for-the-badge" alt="Autotrade AV"></a><br>
-<sub>The bot enters from signals</sub>
-
-<a href="https://exebot-ai.github.io/superscalper/manual.html"><img src="https://img.shields.io/badge/MANUAL_·_V1+-e0c484?style=for-the-badge" alt="Manual V1+"></a><br>
-<sub>You tap every entry</sub>
+<table align="center">
+<tr>
+<td align="center"><a href="https://exebot-ai.github.io/superscalper/auto.html"><img src="https://img.shields.io/badge/AV-e0c484?style=for-the-badge" width="64" alt="Autotrade AV"></a></td>
+<td><b>Autotrade</b><br><sub>Signal-based entry</sub></td>
+</tr>
+<tr>
+<td align="center"><a href="https://exebot-ai.github.io/superscalper/manual.html"><img src="https://img.shields.io/badge/V1+-e0c484?style=for-the-badge" width="64" alt="Manual V1+"></a></td>
+<td><b>Manual</b><br><sub>One-tap entry</sub></td>
+</tr>
+</table>
 
 ### Get started
 
-**1.** Create token<br>
-**2.** Choose version<br>
-**3.** Paste and start
+<b>1</b> Token &nbsp;›&nbsp; <b>2</b> Version &nbsp;›&nbsp; <b>3</b> Start
 
-<sub>Deriv API token with <b>Trade</b> and <b>Payments</b> enabled</sub>
+<sub>Deriv API token · <b>Trade</b> + <b>Payments</b> enabled</sub>
 
 </div>
 
