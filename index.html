@@ -3,46 +3,30 @@
 <title>EXEBOT Superscalper</title>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
 <style>
-body{margin:0;min-height:100vh;background:#0c0c0f;color:#f4f4f6;font:16px system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;box-sizing:border-box;text-align:center}
-img{width:100%;max-width:640px}
-a{display:block;width:100%;max-width:320px;padding:18px;border-radius:12px;font-weight:700;letter-spacing:1px;text-decoration:none;color:#0c0c0f;background:#e0c484;box-sizing:border-box}
-a.m{background:none;color:#e0c484;border:2px solid #e0c484}
-small{color:#999}
-.c{letter-spacing:4px;font-size:13px;color:#e0c484}.c span{display:block;font-size:28px;animation:n 1.2s ease-in-out infinite}
-@keyframes n{50%{transform:translateY(8px)}}
-@media (prefers-reduced-motion:reduce){.c span{animation:none}}
-header{margin-bottom:12px}
-h1{margin:14px 0 6px;font-size:clamp(28px,9vw,56px);letter-spacing:.08em;background:linear-gradient(110deg,#fff 40%,#e0c484 50%,#fff 60%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:s 4s linear infinite}
-header p{margin:0;font-size:12px;letter-spacing:.4em;color:#999}header b{color:#e0c484}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;padding:16px 20px;background:#0c0c0f;color:#f4f4f6;font:16px system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-transform:uppercase}
+header svg{width:52px}
+h1{margin:10px 0 4px;font-size:clamp(28px,8.6vw,44px);letter-spacing:.08em;background:linear-gradient(110deg,#fff 40%,#e0c484 50%,#fff 60%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:s 4s linear infinite}
+header p{margin:0;font-size:11px;letter-spacing:.4em;color:#999}header b{color:#e0c484}
+.c{margin:16px 0 10px;font-size:11px;letter-spacing:4px;line-height:1.3;color:#e0c484}.c span{display:block;font-size:22px;animation:n 1.2s ease-in-out infinite}
+.go{width:100%;max-width:320px;padding:14px;border:2px solid #e0c484;border-radius:12px;font-weight:700;letter-spacing:1px;text-decoration:none;color:#0c0c0f;background:#e0c484;animation:f 1.4s ease-in-out infinite}
+.go+.go{margin-top:12px;background:none;color:#e0c484;animation-delay:.7s}
+.talk{width:100%;max-width:320px;margin-top:32px;padding-top:16px;border-top:1px solid #e0c48433}
+.talk h2{margin:0;font:800 16px Unbounded,system-ui,sans-serif;letter-spacing:.08em;color:#e0c484}
+.talk p{margin:6px 0 12px;font-size:9px;letter-spacing:.25em;color:#999}
+.soc{display:flex;justify-content:center;gap:16px}
+.soc a{width:40px;height:40px;border:1px solid #e0c48455;border-radius:50%;display:grid;place-items:center}
+.soc svg{width:18px;height:18px;fill:#e0c484}
+a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:320px;margin:16px 0 12px}
+.st div{border:1px solid #e0c48433;border-radius:12px;padding:8px 4px}
+.st b{display:block;font:600 15px Unbounded,system-ui,sans-serif;color:#e0c484}
+.st span{font-size:9px;letter-spacing:.12em;color:#999}
+small{font-size:10px;color:#999}
+@keyframes n{50%{transform:translateY(5px)}}
 @keyframes s{from{background-position:100% 0}to{background-position:-66.6% 0}}
-@media (prefers-reduced-motion:reduce){h1{animation:none}}
-a[href$=".html"]{animation:f 1.4s ease-in-out infinite}a.m{animation-delay:.7s!important}
-@keyframes f{50%{filter:brightness(1.25);box-shadow:0 0 24px #e0c484}}
-@media (prefers-reduced-motion:reduce){a[href$=".html"]{animation:none}}
-.soc{display:flex;gap:18px;margin:8px 0}
-.soc a{width:52px;height:52px;padding:0;border-radius:50%;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#8a6d2f,#e0c484 35%,#fff3cf 50%,#e0c484 65%,#8a6d2f) 0 0/300% 300%;animation:g 3s linear infinite,u 2.4s ease-in-out infinite}
-.soc a:nth-child(2){animation-delay:0s,.2s}.soc a:nth-child(3){animation-delay:0s,.4s}.soc a:nth-child(4){animation-delay:0s,.6s}
-.soc svg{width:24px;height:24px;fill:#0c0c0f;transition:transform .25s}
-.soc a:hover svg,.soc a:focus-visible svg{transform:scale(1.25) rotate(-8deg)}
-.soc a:focus-visible{outline:2px solid #fff;outline-offset:3px}
-@keyframes g{from{background-position:100% 100%}to{background-position:-50% -50%}}
-@keyframes u{50%{transform:translateY(-6px);box-shadow:0 8px 20px #e0c48488}}
-@media (prefers-reduced-motion:reduce){.soc a{animation:none}}
-body{text-transform:uppercase;min-height:100dvh;gap:12px;padding:16px}
-a[href$=".html"]{padding:15px;flex:none}
-.talk{width:100%;max-width:320px;margin-top:30px;padding-top:20px;border-top:1px solid #e0c48444}
-.talk h2{margin:0;font:800 clamp(22px,7vw,28px) Unbounded,system-ui,sans-serif;letter-spacing:.06em;white-space:nowrap;background:linear-gradient(110deg,#e0c484 35%,#fff 50%,#e0c484 65%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:s 4s linear infinite}
-.talk p{margin:8px 0 14px;font-size:11px;letter-spacing:.25em;color:#999}
-.talk .soc{justify-content:center;margin:0}
-.st{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:320px;margin-top:8px}
-.st div{border:1px solid #e0c48433;border-radius:10px;padding:8px 4px}
-.st b{display:block;font:600 18px Unbounded,system-ui,sans-serif;color:#e0c484}
-.st span{font-size:10px;letter-spacing:.12em;color:#999}
-small{font-size:11px}
-@media (max-height:760px){header svg{width:48px}h1{margin-top:6px}.c{display:none}.talk{margin-top:18px;padding-top:14px}}
-.talk h2{animation:none;background:none;color:#e0c484}
-.talk .soc a{animation:none;background:none;border:1px solid #e0c48466;box-sizing:border-box}
-.talk .soc svg{fill:#e0c484}
+@keyframes f{50%{filter:brightness(1.2);box-shadow:0 0 22px #e0c484}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 <header>
 <svg viewBox="928 117 144 136" width="72" aria-hidden="true"><path fill="#e0c484" d="M928 117H1072L1046 149H928ZM928 169H1036L1056 185L1036 201H928ZM928 221H1046L1072 253H928Z"/></svg>
@@ -50,8 +34,8 @@ small{font-size:11px}
 <p>POWERED BY <b>EXEBOT</b></p>
 </header>
 <div class="c">CHOOSE ONE<span>↓</span></div>
-<a href="auto.html">AUTOTRADE · AV</a>
-<a class="m" href="manual.html">MANUAL · V1+</a>
+<a class="go" href="auto.html">AUTOTRADE · AV</a>
+<a class="go" href="manual.html">MANUAL · V1+</a>
 <section class="talk">
 <h2>LET’S TALK</h2>
 <p>FOLLOW &amp; CHAT WITH US</p>
