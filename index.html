@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EXEBOT Superscalper</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
 <style>
 body{margin:0;min-height:100vh;background:#0c0c0f;color:#f4f4f6;font:16px system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;box-sizing:border-box;text-align:center}
 img{width:100%;max-width:640px}
@@ -18,6 +19,30 @@ header p{margin:0;font-size:12px;letter-spacing:.4em;color:#999}header b{color:#
 a[href$=".html"]{animation:f 1.4s ease-in-out infinite}a.m{animation-delay:.7s!important}
 @keyframes f{50%{filter:brightness(1.25);box-shadow:0 0 24px #e0c484}}
 @media (prefers-reduced-motion:reduce){a[href$=".html"]{animation:none}}
+.soc{display:flex;gap:18px;margin:8px 0}
+.soc a{width:52px;height:52px;padding:0;border-radius:50%;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#8a6d2f,#e0c484 35%,#fff3cf 50%,#e0c484 65%,#8a6d2f) 0 0/300% 300%;animation:g 3s linear infinite,u 2.4s ease-in-out infinite}
+.soc a:nth-child(2){animation-delay:0s,.2s}.soc a:nth-child(3){animation-delay:0s,.4s}.soc a:nth-child(4){animation-delay:0s,.6s}
+.soc svg{width:24px;height:24px;fill:#0c0c0f;transition:transform .25s}
+.soc a:hover svg,.soc a:focus-visible svg{transform:scale(1.25) rotate(-8deg)}
+.soc a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@keyframes g{from{background-position:100% 100%}to{background-position:-50% -50%}}
+@keyframes u{50%{transform:translateY(-6px);box-shadow:0 8px 20px #e0c48488}}
+@media (prefers-reduced-motion:reduce){.soc a{animation:none}}
+body{text-transform:uppercase;min-height:100dvh;gap:12px;padding:16px}
+a[href$=".html"]{padding:15px;flex:none}
+.talk{width:100%;max-width:320px;margin-top:30px;padding-top:20px;border-top:1px solid #e0c48444}
+.talk h2{margin:0;font:800 clamp(22px,7vw,28px) Unbounded,system-ui,sans-serif;letter-spacing:.06em;white-space:nowrap;background:linear-gradient(110deg,#e0c484 35%,#fff 50%,#e0c484 65%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:s 4s linear infinite}
+.talk p{margin:8px 0 14px;font-size:11px;letter-spacing:.25em;color:#999}
+.talk .soc{justify-content:center;margin:0}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:320px;margin-top:8px}
+.st div{border:1px solid #e0c48433;border-radius:10px;padding:8px 4px}
+.st b{display:block;font:600 18px Unbounded,system-ui,sans-serif;color:#e0c484}
+.st span{font-size:10px;letter-spacing:.12em;color:#999}
+small{font-size:11px}
+@media (max-height:760px){header svg{width:48px}h1{margin-top:6px}.c{display:none}.talk{margin-top:18px;padding-top:14px}}
+.talk h2{animation:none;background:none;color:#e0c484}
+.talk .soc a{animation:none;background:none;border:1px solid #e0c48466;box-sizing:border-box}
+.talk .soc svg{fill:#e0c484}
 </style></head><body>
 <header>
 <svg viewBox="928 117 144 136" width="72" aria-hidden="true"><path fill="#e0c484" d="M928 117H1072L1046 149H928ZM928 169H1036L1056 185L1036 201H928ZM928 221H1046L1072 253H928Z"/></svg>
@@ -27,5 +52,28 @@ a[href$=".html"]{animation:f 1.4s ease-in-out infinite}a.m{animation-delay:.7s!i
 <div class="c">CHOOSE ONE<span>↓</span></div>
 <a href="auto.html">AUTOTRADE · AV</a>
 <a class="m" href="manual.html">MANUAL · V1+</a>
+<section class="talk">
+<h2>LET’S TALK</h2>
+<p>FOLLOW &amp; CHAT WITH US</p>
+<nav class="soc" aria-label="Social media">
+<a href="https://vm.tiktok.com/ZS9mdKaeo3d84-IiKPf/" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+<a href="https://youtube.com/@exebot-ai" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></svg></a>
+<a href="https://m.facebook.com/profile.php?id=61597934465106" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></a>
+<a href="https://x.com/nana_lafea" target="_blank" rel="noopener" aria-label="X developer Nana Lafea (NNLF)" title="X developer Nana Lafea (NNLF)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.4h2.1L6.5 3.3H4.3z"/></svg></a>
+</nav>
+</section>
+<div class="st"><div><b id="active">–</b><span>ACTIVE USERS</span></div><div><b id="users">–</b><span>TOTAL USERS</span></div></div>
 <small>High-risk trading. 3% app markup applies.</small>
+<script>
+const A="https://abacus.jasoncameron.dev/get/exebot-superscalper/";
+const get=k=>fetch(A+k).then(r=>r.status===404?{value:0}:r.ok?r.json():Promise.reject()).then(d=>Number(d.value));
+const show=(id,v)=>document.getElementById(id).textContent=v.toLocaleString("en-US");
+function load(){
+  if(document.hidden)return;
+  const t=Math.floor(Date.now()/300000); // blok 5 menit
+  get("users").then(v=>show("users",v)).catch(()=>{});
+  Promise.all([get("active-"+t),get("active-"+(t-1))]).then(v=>show("active",Math.max(...v))).catch(()=>{});
+}
+load();setInterval(load,60000);
+</script>
 </body></html>
